@@ -1,0 +1,24 @@
+<h1>fabric-icons</h1>
+<div class="d-flex align-items-center">
+    <div style="width:250px;" class="my-3">
+        <input type="text" placeholder="Filter icons..." class="form-control" [(ngModel)]="searchTerm"
+            (keyup)="onKeyUp($event)" />
+    </div>
+    <div class="input-group input-group-sm" style="width: 300px; margin-left: 30px;">
+        <input type="text" class="form-control" id="textToCopy" [(ngModel)]="selectedItem" readonly style="background-color: #fafafa;">
+        <button class="btn btn-outline-secondary" type="button" id="button-addon2" onclick="copyText()" (click)="copyAnimation()">
+            <i [ngClass]="copyIconCssClass"></i>
+        </button>
+    </div>
+</div>
+
+<div class="Icons">
+
+    @for (item of filteredIcons | async; track item.name) {
+    <div class="IconContainer" title="{{item.name}} - {{item.unicode}}">
+        <div class="IconContainer-icon" (click)="selectItem(item)">
+            <i class="ms-Icon ms-Icon--{{item.name}}"></i>
+        </div>        
+    </div>
+    }
+</div>
